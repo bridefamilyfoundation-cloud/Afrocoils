@@ -52,18 +52,18 @@ const PLATFORM_HOSTS: Record<SocialPlatform, string[]> = {
 }
 
 export const FOUNDER = {
-  name: 'Rachel Ehigocho Majerison',
+  name: 'Racheal Ehigocho Majasan',
   title: 'Founder & Creative Director, AfroCoils',
   /** The image slot: `src/assets/images/founder.<ext>`. */
   photo: 'founder',
-  photoAlt: 'Rachel Ehigocho Majerison, founder and creative director of AfroCoils',
+  photoAlt: 'Racheal Ehigocho Majasan, founder and creative director of AfroCoils',
   /** The line under her title. */
   aka: 'Socially known as heart_racheal',
   /** Her biography and introduction, a paragraph to a string. */
   bio: [
     'AfroCoils was born out of a passion for natural hair and a desire to help women better understand, appreciate and care for their natural hair.',
     'What started as an interest in sharing knowledge about natural hair, particularly Type 4 hair, gradually grew into a bigger vision: to create a platform where women could learn about their hair, discover suitable and sustainable hair-care practices, and find hairstyles and routines that work for them.',
-    'Rachel envisioned AfroCoils as more than just a hairstyling platform. She wanted to create a space that empowers women with the knowledge and tools to understand their unique hair characteristics, make informed hair-care decisions and embrace their natural hair with confidence.',
+    'Racheal envisioned AfroCoils as more than just a hairstyling platform. She wanted to create a space that empowers women with the knowledge and tools to understand their unique hair characteristics, make informed hair-care decisions and embrace their natural hair with confidence.',
     'Through AfroCoils, she hopes to make natural hair education more accessible, practical and personalised, helping women move beyond simply styling their hair to truly understanding and appreciating it.',
   ] as string[],
   /** The line the biography closes on: the brand's tagline, as the footer has it. */

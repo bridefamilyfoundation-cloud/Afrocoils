@@ -13,15 +13,14 @@
     "After paying by card, your browser brings you straight back to the app"
   ],
   "bundle": {
-    "code": 25,
+    "code": 26,
     "minVersionCode": 14,
-    "bytes": 4690965,
-    "sha256": "32ce9ca01ac0ff9db00a4ee15185abd4e742c48cd51ad11148f1159dcad39ebf",
-    "released": "2026-11-28",
-    "url": "https://runhkccoeyxfgsfrzezn.supabase.co/storage/v1/object/public/releases/bundles/25.zip",
+    "bytes": 4690998,
+    "sha256": "d6dbeac35af2fba39b677f6147ba6c654f8c724d76200b443ed649aa891a0358",
+    "released": "2026-11-29",
+    "url": "https://runhkccoeyxfgsfrzezn.supabase.co/storage/v1/object/public/releases/bundles/26.zip",
     "notes": [
-      "The founder's social links now sit at the foot of every screen",
-      "Promotions can now apply to a first card payment"
+      "The founder's name is now spelled correctly: Racheal Ehigocho Majasan"
     ]
   },
   "floor": {
