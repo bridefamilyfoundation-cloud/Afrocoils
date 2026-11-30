@@ -59,3 +59,7 @@ admin/dist/
 /marketing/**/out/
 # Coloured generated sheets, held back from the app (black hair only).
 /Non-black hair images/
+
+# Firebase config for Google Analytics. Not a secret in itself, but the
+# repo is public: keep it beside the keystore, not in git.
+android/app/google-services.json

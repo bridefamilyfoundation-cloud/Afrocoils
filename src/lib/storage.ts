@@ -55,6 +55,7 @@ export function emptyProfile(): HairProfile {
     submissions: [],
     updates: { check: true },
     askSharing: true,
+    analyticsSharing: true,
     createdISO: now,
     updatedISO: now,
   }
@@ -113,6 +114,9 @@ function migrate(stored: unknown): HairProfile {
         : base.updates,
     // v9 → v10. On, like a new install; the switch is on About.
     askSharing: typeof s.askSharing === 'boolean' ? s.askSharing : base.askSharing,
+    // Added 2026-11-30 with Google Analytics. On, like a new install; the
+    // switch is on About.
+    analyticsSharing: typeof s.analyticsSharing === 'boolean' ? s.analyticsSharing : base.analyticsSharing,
     // v10 → v11. Optional; anything malformed is signed out, and the
     // server is asked again on the next sign-in.
     membership: validMembership(s.membership),

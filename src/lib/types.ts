@@ -1234,6 +1234,12 @@ export interface HairProfile {
    */
   askSharing: boolean
   /**
+   * Whether the app reports usage to Google Analytics (Firebase): screens
+   * opened and Firebase's automatic events, never anything from this
+   * profile. On by default and switched off on About. See lib/analytics.ts.
+   */
+  analyticsSharing: boolean
+  /**
    * When the welcome tour was finished or declined. Absent means it has
    * never been offered, which is the only state that offers it on launch;
    * replaying it from the menu or the documentation page leaves this alone.

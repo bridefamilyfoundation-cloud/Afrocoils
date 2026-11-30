@@ -7,6 +7,7 @@ import MembershipNotice from './MembershipNotice'
 import NavDrawer from './NavDrawer'
 import ScreenFallback from './ScreenFallback'
 import TopAppBar from './TopAppBar'
+import { setAnalyticsEnabled, trackScreen } from '../lib/analytics'
 import { hasAccess } from '../lib/membership'
 import { useDocumentTitle } from '../lib/page-title'
 import { useHairProfile } from '../lib/profile-store'
@@ -30,6 +31,17 @@ export default function AppLayout() {
   // A distinct title per route: the browser tab, the Android recents
   // card and a screen reader's navigation announcement all read it.
   useDocumentTitle(pathname)
+
+  // Google Analytics (lib/analytics.ts): follow the About switch, then
+  // one screen_view per route. Waits for the profile to load, so a phone
+  // that switched it off never reports the launch screen. Collection is
+  // off in the manifest until this turns it on.
+  const sharing = profile.analyticsSharing
+  useEffect(() => {
+    if (!ready) return
+    setAnalyticsEnabled(sharing)
+    trackScreen(pathname)
+  }, [ready, sharing, pathname])
 
   /**
    * Scroll position across navigation.

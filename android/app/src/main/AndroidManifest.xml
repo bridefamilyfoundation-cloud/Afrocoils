@@ -59,6 +59,18 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+
+        <!--
+            Google Analytics (Firebase), added 2026-11-30. Collection
+            starts off and is turned on from JavaScript once the profile
+            has loaded and its About switch is on (src/lib/analytics.ts),
+            so a phone that switched it off never reports a launch. The
+            advertising ID is never collected and nothing is offered for
+            ad personalisation: the app shows no ads.
+        -->
+        <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
+        <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />
     </application>
 
     <!-- Permissions -->
@@ -106,5 +118,22 @@
     -->
     <uses-permission
         android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        tools:node="remove" />
+
+    <!--
+        AD_ID is merged in by firebase-analytics and removed here: the
+        app collects no advertising ID (see the meta-data above), and
+        without the permission Play's advertising-ID declaration is "no".
+    -->
+    <uses-permission
+        android:name="com.google.android.gms.permission.AD_ID"
+        tools:node="remove" />
+    <!-- Android's Privacy Sandbox ad-attribution APIs, merged in by the same
+         library for the same advertising purpose: removed likewise. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_AD_ID"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
         tools:node="remove" />
 </manifest>

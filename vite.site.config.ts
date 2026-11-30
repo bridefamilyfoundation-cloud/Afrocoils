@@ -432,6 +432,10 @@ function checkCspHashes(): Plugin {
 
 export default defineConfig({
   root: site(''),
+  // The project root's .env, not site/'s, so VITE_SITE_GA_ID (Google
+  // Analytics, site/analytics.ts) is set in one place locally. Only
+  // variables the site's code names are inlined.
+  envDir: fileURLToPath(new URL('.', import.meta.url)),
   base: './',
   plugins: [founder(), siteFacts(), requireReleaseFile(), serveApk(), checkCspHashes()],
   css: {

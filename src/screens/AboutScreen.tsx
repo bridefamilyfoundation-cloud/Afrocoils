@@ -215,6 +215,7 @@ export default function AboutScreen() {
       <UpdatesSection />
 
       <AskSharingSection />
+      <AnalyticsSection />
 
       <section className="mb-2xl flex flex-col items-center gap-sm text-center">
         <p className="font-caption text-caption text-on-surface-variant">
@@ -372,6 +373,39 @@ function UpdatesSection() {
           </p>
         </>
       )}
+    </section>
+  )
+}
+
+/**
+ * The switch for Google Analytics (lib/analytics.ts), and what it sends.
+ * On by default. Keep the wording in step with the privacy policy.
+ */
+function AnalyticsSection() {
+  const { profile, update } = useHairProfile()
+  const on = profile.analyticsSharing
+  return (
+    <section className="mb-2xl rounded-2xl shadow-card bg-surface-container-lowest p-lg">
+      <div className="mb-sm flex items-center gap-sm">
+        <Icon name="insights" className="text-primary" />
+        <h2 className="font-headline-md text-body-lg text-on-surface">Usage statistics</h2>
+      </div>
+      <p className="mb-md font-body-md text-body-md text-on-surface-variant">
+        The app uses Google Analytics to count installs and see which screens people open, so
+        we know what to improve. Nothing from your hair profile, your name or your email is
+        sent, and the advertising ID is not collected.
+      </p>
+      <button
+        type="button"
+        aria-pressed={on}
+        onClick={() => update({ analyticsSharing: !on })}
+        className={`flex items-center gap-xs rounded-full px-lg py-2 font-label-md text-label-md transition-colors active:scale-95 ${
+          on ? 'bg-tertiary-fixed text-on-tertiary-fixed' : 'bg-surface-container-high text-on-surface-variant'
+        }`}
+      >
+        <Icon name={on ? 'check_circle' : 'radio_button_unchecked'} filled={on} className="text-[16px]" />
+        Share usage statistics
+      </button>
     </section>
   )
 }

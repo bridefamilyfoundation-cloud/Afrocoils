@@ -120,6 +120,17 @@ if (!existsSync(at('android/keystore.properties'))) {
   }
 }
 
+/* 1c. Google Analytics. Without google-services.json the Gradle build
+   skips the Google services plugin and the APK ships with analytics
+   silently dead — and only a new APK can fix that, not a pushed update. */
+if (!existsSync(at('android/app/google-services.json'))) {
+  fail(
+    'android/app/google-services.json is missing, so Google Analytics would not work in this APK.\n' +
+      '      Download it from the Firebase console (Project settings → Your apps → com.afrocoils.app)\n' +
+      '      and put it in android/app/. It is gitignored; keep a copy with the keystore.',
+  )
+}
+
 /* 2. The next versionCode: above everything that already exists. */
 const props = readFileSync(GRADLE_PROPS, 'utf8')
 const current = Number(/^appVersionCode=(\d+)/m.exec(props)?.[1] ?? 0)

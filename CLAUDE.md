@@ -166,9 +166,28 @@ picture; this file is the short version of what to keep in mind when editing.
   per-feature locks — the whole app is the product. A Play build cannot
   use this flow as it stands (see `docs/play-release.md`). Setup:
   `docs/membership-setup.md`.
-- **No tracking, and one deliberate, anonymous exception: Ask questions.**
-  Google Analytics was considered and declined on 2026-09-11 (`gtag.js`
-  is a remote script, and the app promised to collect nothing). On
+- **Google Analytics is in, on the owner's decision (2026-11-30)**,
+  reversing the 2026-09-11 refusal; the owner is rewriting the policy
+  pages. The app uses Firebase Analytics through the native plugin
+  `@capacitor-firebase/analytics`, registered by name in
+  `src/lib/analytics.ts` (never import the package's entry: its web
+  fallback needs the Firebase JS SDK). It sends Firebase's automatic
+  events (first_open is the install count) and one screen_view per
+  route path, with no query string — never a user id, a user property
+  or anything from the profile. Collection starts off in
+  `AndroidManifest.xml` and `AppLayout` turns it on once the profile
+  loads, following `analyticsSharing` (About's "Usage statistics"
+  switch, on by default). The advertising ID is off and the `AD_ID`
+  and `ACCESS_ADSERVICES_*` permissions are removed. Config is
+  `android/app/google-services.json`, gitignored, and `npm run apk`
+  refuses without it; being native, it reaches phones only through a
+  new APK. The landing site loads GA4 from `site/analytics.ts` on both
+  pages when `VITE_SITE_GA_ID` is set (Vercel env), sends
+  `apk_download` on an APK link tap (the download count), and
+  `vercel.json`'s CSP lists Google's origins. That remote script is
+  the one exception to "nothing loaded from another origin" — the
+  site's footer line is the owner's to change with the policy.
+- **Usage data beyond that: Ask questions.** On
   2026-10-23 the owner chose to collect every question typed into Ask, so
   the team can study what Ask cannot answer and write it. That is the
   *only* usage data, and it is bounded on purpose: the words, the outcome
