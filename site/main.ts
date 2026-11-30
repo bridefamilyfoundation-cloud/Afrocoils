@@ -396,6 +396,22 @@ if (askBox) {
 }
 
 /* ------------------------------------------------------------------ *
+ * The launch offer in Pricing: in the HTML but hidden, shown only
+ * between the dates the build wrote onto the section (Lagos midnights),
+ * so it goes away by itself when the week ends.
+ * ------------------------------------------------------------------ */
+{
+  const pricing = document.getElementById('pricing')
+  const from = Date.parse(pricing?.dataset.launchFrom ?? '')
+  const until = Date.parse(pricing?.dataset.launchUntil ?? '')
+  const now = Date.now()
+  if (pricing && now >= from && now < until) {
+    pricing.querySelectorAll<HTMLElement>('[data-launch]').forEach((el) => el.classList.remove('hidden'))
+    pricing.querySelectorAll<HTMLElement>('[data-regular]').forEach((el) => el.classList.add('hidden'))
+  }
+}
+
+/* ------------------------------------------------------------------ *
  * QR code to this page's download section, for someone on a computer.
  * Built from the page's own address so it is right wherever it is
  * hosted — and not shown at all when that address is not one a phone

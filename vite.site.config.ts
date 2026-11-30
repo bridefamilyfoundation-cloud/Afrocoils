@@ -11,7 +11,7 @@ import { GUIDES } from './src/content/guides'
 import { HAIR_CHECK } from './src/content/hair-check'
 import { LOC_CARE } from './src/content/loc-care'
 import { STYLES } from './src/content/styles'
-import { TIME_BANDS, type UpdateManifest } from './src/lib/types'
+import { PLAN_IDS, PLANS, TIME_BANDS, TRIAL_DAYS, promoPrice, type PlanId, type UpdateManifest } from './src/lib/types'
 // @ts-expect-error: a plain .mjs module, shared with the release scripts.
 import { SITE_URL as SITE_ROOT } from './scripts/lib/release-manifest.mjs'
 
@@ -260,6 +260,7 @@ function facts() {
     // The same, from the site root, for pages below it.
     'release.path': `/${release.download ?? release.url}`,
     'site.url': SITE_URL,
+    'pricing.section': pricingSection(),
     'seo.jsonld': structuredData(release),
     'count.styles': String(STYLES.length),
     'count.guides': String(GUIDES.length),
@@ -318,6 +319,115 @@ function siteFacts(): Plugin {
  * pushed update reaches phones without redeploying this site, and there
  * is one manifest rather than two that can disagree.
  */
+
+/**
+ * site/pricing.json: the plan prices in whole naira, and an optional
+ * launch offer. The app reads its prices from Paystack; the site cannot
+ * (it holds no key, and a plan's price is not public over the API), so
+ * this file restates them and the build refuses one that is incomplete.
+ */
+type Pricing = {
+  plans: Record<PlanId, number>
+  launch?: { percent: number; from: string; to: string }
+}
+
+const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/
+
+function readPricing(): Pricing {
+  const pricing = JSON.parse(readFileSync(site('pricing.json'), 'utf8')) as Pricing
+  for (const id of PLAN_IDS) {
+    const naira = pricing.plans?.[id]
+    if (!Number.isInteger(naira) || naira < 1) throw new Error(`site/pricing.json: plans.${id} must be whole naira.`)
+  }
+  const launch = pricing.launch
+  if (launch) {
+    const ok =
+      Number.isInteger(launch.percent) && launch.percent > 0 && launch.percent < 100 &&
+      DAY_KEY.test(launch.from) && DAY_KEY.test(launch.to) && launch.from <= launch.to
+    if (!ok) throw new Error('site/pricing.json: launch needs a whole percent and from <= to as YYYY-MM-DD.')
+  }
+  return pricing
+}
+
+const naira = (amount: number) => `₦${amount.toLocaleString('en-NG')}`
+
+/** Midnight in Lagos (WAT, UTC+1, no daylight saving) on a `YYYY-MM-DD`, as an ISO instant. */
+const lagosMidnight = (key: string, plusDays = 0) =>
+  new Date(Date.parse(`${key}T00:00:00+01:00`) + plusDays * 864e5).toISOString()
+
+/**
+ * The Pricing section. Regular prices are in the HTML; the launch offer
+ * ships hidden, with its window as data attributes, and main.ts shows it
+ * only inside that window, so the page never needs a rebuild to take it
+ * down and with scripts off it simply shows the usual prices.
+ */
+function pricingSection(): string {
+  const { plans, launch } = readPricing()
+  // "1–7 December 2026", or "28 November – 4 December 2026" across a month.
+  let launchDays = ''
+  if (launch) {
+    const [from, to] = [longDate(launch.from), longDate(launch.to)]
+    const sameMonth = launch.from.slice(0, 7) === launch.to.slice(0, 7)
+    launchDays = sameMonth ? `${from.split(' ')[0]}–${to}` : `${from.replace(/ \d{4}$/, '')} – ${to}`
+  }
+
+  const cards = PLAN_IDS.map((id) => {
+    const plan = PLANS[id]
+    const price = plans[id]
+    const featured = id === 'annual'
+    const card = featured
+      ? 'bg-brand-chocolate text-inverse-on-surface shadow-2xl shadow-brand-chocolate/25'
+      : 'bg-surface-container-lowest text-on-surface shadow-sm ring-1 ring-outline-variant/40'
+    const muted = featured ? 'text-inverse-on-surface/75' : 'text-on-surface-variant'
+    const heading = featured ? 'text-inverse-on-surface' : 'text-primary'
+    const launchPrice = launch
+      ? `<div data-launch class="hidden">` +
+        `<s class="mb-xs block font-body-md text-body-lg font-medium ${muted}"><span class="sr-only">usually </span>${naira(price)}</s>` +
+        `<p class="font-headline-lg text-[40px] font-bold leading-none tracking-tight ${heading}"><span class="sr-only">launch price </span>${naira(promoPrice(price * 100, launch.percent) / 100)}</p>` +
+        `</div>`
+      : ''
+    return (
+      `<article data-reveal class="relative flex flex-col rounded-[32px] p-xl ${card}">` +
+      (featured
+        ? `<span class="absolute -top-3 left-xl rounded-full bg-secondary px-md py-1 font-label-md text-caption font-bold text-on-secondary">One payment a year</span>`
+        : '') +
+      `<h3 class="mb-md font-label-md text-label-md font-semibold uppercase tracking-[0.16em] ${featured ? 'text-primary-fixed-dim' : 'text-secondary'}">${escapeHtml(plan.label)}</h3>` +
+      `<p data-regular class="font-headline-lg text-[40px] font-bold leading-none tracking-tight ${heading}">${naira(price)}</p>` +
+      launchPrice +
+      `<p class="mt-sm font-body-md text-body-md ${muted}">for ${escapeHtml(plan.duration)}</p>` +
+      `</article>`
+    )
+  }).join('')
+
+  const banner = launch
+    ? `<div data-launch class="hidden"><p class="mx-auto mb-xl flex max-w-2xl items-center justify-center gap-sm rounded-full bg-secondary px-lg py-3 text-center font-label-md text-label-md font-semibold text-on-secondary shadow-lg shadow-brand-orange/25">` +
+      `Launch week: ${launch.percent}% off every plan, on payments made ${escapeHtml(launchDays)}.</p></div>`
+    : ''
+
+  const dates = launch
+    ? ` data-launch-from="${lagosMidnight(launch.from)}" data-launch-until="${lagosMidnight(launch.to, 1)}"`
+    : ''
+
+  return (
+    `<section id="pricing" class="relative py-24"${dates}>` +
+    `<div class="mx-auto max-w-5xl px-container-padding">` +
+    `<div data-reveal class="mx-auto mb-2xl max-w-2xl text-center">` +
+    `<p class="mb-sm font-label-md text-label-md uppercase tracking-[0.18em] text-secondary">Pricing</p>` +
+    `<h2 class="font-headline-lg text-[34px] font-semibold leading-tight tracking-tight text-primary sm:text-[44px]">One membership. Every feature.</h2>` +
+    `<p class="mt-md font-body-lg text-body-lg text-on-surface-variant">Free to download, and free for your first ${TRIAL_DAYS} days &mdash; no card. Then choose how long you want it for.</p>` +
+    `</div>` +
+    banner +
+    `<div class="grid gap-lg md:grid-cols-3">${cards}</div>` +
+    `<div data-reveal class="mt-xl grid gap-lg rounded-[32px] bg-surface-container-low p-lg sm:p-xl md:grid-cols-2">` +
+    `<div><h3 class="mb-xs font-label-md text-body-lg font-semibold text-primary">Pay by card</h3>` +
+    `<p class="font-body-md text-body-md text-on-surface-variant">On Paystack. Your plan renews at the end of each period at its usual price, and you can cancel any time from the app.</p></div>` +
+    `<div><h3 class="mb-xs font-label-md text-body-lg font-semibold text-primary">Pay by bank transfer</h3>` +
+    `<p class="font-body-md text-body-md text-on-surface-variant">Send the amount the app shows and upload your receipt there. A transfer never renews by itself.</p></div>` +
+    `</div>` +
+    `<p class="mt-lg text-center font-body-md text-body-md text-on-surface-variant">Prices in Nigerian naira. No ads.</p>` +
+    `</div></section>`
+  )
+}
 
 /**
  * Writes Meet the Founder into the page *before* Vite reads it

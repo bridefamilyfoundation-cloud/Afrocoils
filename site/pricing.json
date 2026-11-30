@@ -1,0 +1,13 @@
+{
+  "_comment": "The landing page's Pricing section. Whole naira. These restate the Paystack plans (the app reads its prices from Paystack itself), so change them here in the same hour a plan's price changes there. `launch` is shown only between its dates, Lagos time, by site/main.ts; delete it once it has passed.",
+  "plans": {
+    "monthly": 5000,
+    "biannual": 30000,
+    "annual": 60000
+  },
+  "launch": {
+    "percent": 20,
+    "from": "2026-12-01",
+    "to": "2026-12-07"
+  }
+}
