@@ -19,6 +19,14 @@
  * touching, the slot finds the file. Until then the app draws its usual
  * placeholder and the site her initials.
  *
+ * **Every link goes to the business page (2026-12-01, on request):**
+ * the AfroCoils accounts (`afrocoilsapp`, supplied by the owner that
+ * day), and nothing else. They replaced the Crown Space Limited
+ * accounts, and the founder's personal accounts (the "Personal &
+ * Lifestyle" group) were taken out, in the app, the footer and the site
+ * in one go, because all three read `groups` below. Don't add another
+ * account back without being asked.
+ *
  * The section is drawn only while `bio` has a paragraph
  * (`founderReady`). A link whose address is empty or not on its own
  * platform is not shown, and a group with no links is left out.
@@ -78,17 +86,8 @@ export const FOUNDER = {
       id: 'business',
       title: 'Founder & Business',
       links: [
-        { platform: 'tiktok', url: 'https://www.tiktok.com/@crown_space_limited' },
-        { platform: 'instagram', url: 'https://www.instagram.com/crown_space_limited' },
-      ],
-    },
-    {
-      id: 'personal',
-      title: 'Personal & Lifestyle',
-      links: [
-        { platform: 'tiktok', url: 'https://www.tiktok.com/@heart_racheal' },
-        { platform: 'instagram', url: 'https://www.instagram.com/heart_racheal' },
-        { platform: 'youtube', url: 'https://youtube.com/@heartracheal' },
+        { platform: 'tiktok', url: 'https://www.tiktok.com/@afrocoilsapp' },
+        { platform: 'instagram', url: 'https://www.instagram.com/afrocoilsapp' },
       ],
     },
   ] as FounderLinkGroup[],

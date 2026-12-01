@@ -19,7 +19,7 @@ const LINKS = [
 /**
  * Locked: only the pages a non-member can open — Privacy, Terms, Contact.
  *
- * The founder's social links sit here too, in their two groups, because
+ * The founder's social links (the business accounts) sit here too, because
  * her card is on About, which only members can open, and the footer is
  * on every screen. They are read from `content/founder.ts`, like the
  * card, so the two cannot list different accounts.

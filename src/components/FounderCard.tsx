@@ -10,7 +10,7 @@ import SocialIcon from './SocialIcon'
 
 /**
  * Meet the Founder, on About: her photograph, name and title, her own
- * introduction, and where to find her, in two groups.
+ * introduction, and where to find her: the business accounts.
  *
  * Everything shown is read from `content/founder.ts`, which the landing
  * site reads too. Nothing is drawn until her biography is there; a link
