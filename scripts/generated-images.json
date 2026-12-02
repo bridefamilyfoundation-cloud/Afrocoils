@@ -11,8 +11,8 @@
       "match": "Front/back split with two plaited lines running up into a full afro bun."
     },
     "3.png": {
-      "style": "high-gel-bun-puff",
-      "match": "Packed straight up with a puff over the top. The headband is incidental; the sheet's own captions are cropped away."
+      "style": null,
+      "match": "Held back: headband and fringe the method never mentions; replaced by \"High Gel Bun with Puff.png\"."
     },
     "cross twist crown.png": {
       "style": "crossed-twist-crown",
@@ -66,6 +66,26 @@
       "style": "flat-twist-front-afro",
       "framed": true,
       "match": "Named for it; black hair."
+    },
+    "High Gel Bun with Puff.png": {
+      "style": "high-gel-bun-puff",
+      "match": "Gelled straight up into one high afro puff. Assigned by the owner, 2026-12-02."
+    },
+    "Woven Roll with Attachment.png": {
+      "style": "woven-roll-attachment",
+      "match": "One thick plait coiled into a high bun. Assigned by the owner; the picture does not show the small woven line at the front."
+    },
+    "Shuku with Flat Twist Front.png": {
+      "style": "shuku-flat-twist-front",
+      "match": "Lines fed upward into a high afro puff. Assigned by the owner; the picture shows cornrows rather than flat twists with rolled tips."
+    },
+    "Two Ponytail Weave Front.png": {
+      "style": "two-ponytail-weave-front",
+      "match": "Two high afro puffs. Assigned by the owner; the picture has a straight centre parting and none of the three woven lines."
+    },
+    "Two-Side Flat Twist.png": {
+      "style": "two-side-flat-twist",
+      "match": "One flat twist each side, meeting at the back."
     }
   }
 }
