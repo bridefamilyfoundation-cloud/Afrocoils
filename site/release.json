@@ -1,17 +1,15 @@
 {
   "version": "0.2.0",
-  "versionCode": 14,
+  "versionCode": 15,
   "packageId": "com.afrocoils.app",
   "minSdk": 24,
   "minAndroid": "7.0",
-  "bytes": 9157900,
-  "sha256": "3cb89a5c0692974ef708239acd37f159d303e6604fd4857e82998ad223b0122f",
-  "released": "2026-11-22",
-  "url": "https://runhkccoeyxfgsfrzezn.supabase.co/storage/v1/object/public/releases/apk/AfroCoils-0.2.0-14.apk",
-  "download": "download/AfroCoils-0.2.0-14.apk",
-  "notes": [
-    "After paying by card, your browser brings you straight back to the app"
-  ],
+  "bytes": 10294648,
+  "sha256": "1c64d26a5374aa3125079ed1bd2ccf99abf4a195c969b48fbc68292de7b19a05",
+  "released": "2026-12-03",
+  "url": "https://runhkccoeyxfgsfrzezn.supabase.co/storage/v1/object/public/releases/apk/AfroCoils-0.2.0-15.apk",
+  "download": "download/AfroCoils-0.2.0-15.apk",
+  "notes": [],
   "bundle": {
     "code": 26,
     "minVersionCode": 14,
