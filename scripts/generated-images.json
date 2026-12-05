@@ -108,8 +108,8 @@
       "match": "Afro bun behind a front section, two twists falling either side of the face. Assigned 2026-12-05."
     },
     "Plain High Afro Puff.png": {
-      "style": null,
-      "match": "Held back: a plain high puff with nothing that marks it as any one method (no bands, plaits or twists). Probably meant for Banded Link Afro or Side Plait Bun; the owner decides."
+      "style": "banded-link-afro",
+      "match": "One high afro puff. Assigned by the owner, 2026-12-05; the picture does not show the banded, linked sections at the back."
     },
     "Moisturise Twist by Twist.png": {
       "style": "moisturise-between-twists",
@@ -128,8 +128,8 @@
       "match": "Two front weaves falling at the sides of the face, the rear ones running into the afro. Assigned 2026-12-05; the cuffs on the weaves are not in the method."
     },
     "Rope Coiled High Bun.png": {
-      "style": null,
-      "match": "Held back: a sleek coiled high bun with no front lines. Closest is Twisted Front Roll Bun, which needs the four flat twists at the front; the owner decides."
+      "style": "twisted-front-roll-bun",
+      "match": "Everything packed and rolled into one high bun. Assigned by the owner, 2026-12-05; the picture does not show the flat twists at the front."
     }
   }
 }
