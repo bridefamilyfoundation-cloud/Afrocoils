@@ -130,6 +130,10 @@
     "Rope Coiled High Bun.png": {
       "style": "twisted-front-roll-bun",
       "match": "Everything packed and rolled into one high bun. Assigned by the owner, 2026-12-05; the picture does not show the flat twists at the front."
+    },
+    "Side Plait Bun.png": {
+      "style": "side-plait-bun",
+      "match": "Same picture as Twin Bun Weave-Back, assigned to this style too by the owner, 2026-12-05. It shows several woven lines across the front where the method has two plaited lines on the right and one on the left."
     }
   }
 }
