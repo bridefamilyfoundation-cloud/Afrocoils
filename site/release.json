@@ -11,14 +11,14 @@
   "download": "download/AfroCoils-0.2.0-15.apk",
   "notes": [],
   "bundle": {
-    "code": 29,
+    "code": 30,
     "minVersionCode": 15,
-    "bytes": 6807318,
-    "sha256": "de8ca56973d55889abb508ab1a8cceb7d0415c53fbaccab7337c34bd87ba29ec",
+    "bytes": 6807328,
+    "sha256": "d84950d053c02f46ec1527484a8d28496b79d8089ccc8dd60208fb21b55386fe",
     "released": "2026-12-05",
-    "url": "https://runhkccoeyxfgsfrzezn.supabase.co/storage/v1/object/public/releases/bundles/29.zip",
+    "url": "https://runhkccoeyxfgsfrzezn.supabase.co/storage/v1/object/public/releases/bundles/30.zip",
     "notes": [
-      "Pictures for Banded Link Afro and Twisted Front Roll Bun"
+      "A picture for Side Plait Bun: every style in the library now has one"
     ]
   },
   "floor": {
