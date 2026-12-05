@@ -11,14 +11,14 @@
   "download": "download/AfroCoils-0.2.0-15.apk",
   "notes": [],
   "bundle": {
-    "code": 27,
+    "code": 28,
     "minVersionCode": 15,
-    "bytes": 6551211,
-    "sha256": "e1b8a9ab3158edbbccf2f0f0787dbebe85439f46b02efe7e924d726e3e06eba8",
+    "bytes": 6551784,
+    "sha256": "7ab93d6f086dbad7236be1e73c1ca79e5e83f06f1a1cee9eaebdff374a790074",
     "released": "2026-12-05",
-    "url": "https://runhkccoeyxfgsfrzezn.supabase.co/storage/v1/object/public/releases/bundles/27.zip",
+    "url": "https://runhkccoeyxfgsfrzezn.supabase.co/storage/v1/object/public/releases/bundles/28.zip",
     "notes": [
-      "Pictures for nine more styles in the library"
+      "Meet the Founder links to Racheal's own accounts; follow AfroCoils from Contact Us and the footer"
     ]
   },
   "floor": {
