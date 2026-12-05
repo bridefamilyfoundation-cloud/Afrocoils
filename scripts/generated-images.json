@@ -86,6 +86,50 @@
     "Two-Side Flat Twist.png": {
       "style": "two-side-flat-twist",
       "match": "One flat twist each side, meeting at the back."
+    },
+    "Threaded Ponytail.png": {
+      "style": "threaded-ponytail",
+      "match": "Front split in two and brushed back into one high puff with the back. Assigned 2026-12-05."
+    },
+    "Bantu Coil Front Bun.png": {
+      "style": "bantu-curl-front-bun",
+      "match": "Back in an afro bun, front set in coils falling over the forehead. Assigned 2026-12-05."
+    },
+    "Beaded Bun.png": {
+      "style": "beaded-bridal-bun",
+      "match": "Gelled back into a high bun of rolled weaves with pearl-headed pins. Assigned 2026-12-05; the picture has more pins than the three the method uses."
+    },
+    "Donut Bun with Twisted Front.png": {
+      "style": "donut-bun-twist-front",
+      "match": "High rolled bun with the front left out and set. Assigned 2026-12-05; the picture shows a coiled fringe where the method unravels one flat twist into a wave."
+    },
+    "Front Twists into Afro Bun.png": {
+      "style": "front-twists-afro-bun",
+      "match": "Afro bun behind a front section, two twists falling either side of the face. Assigned 2026-12-05."
+    },
+    "Plain High Afro Puff.png": {
+      "style": null,
+      "match": "Held back: a plain high puff with nothing that marks it as any one method (no bands, plaits or twists). Probably meant for Banded Link Afro or Side Plait Bun; the owner decides."
+    },
+    "Moisturise Twist by Twist.png": {
+      "style": "moisturise-between-twists",
+      "match": "The head in two-strand twists, which is what the routine works through. Assigned 2026-12-05."
+    },
+    "Linked Weave Pack.png": {
+      "style": "linked-weave-pack",
+      "match": "Woven lines down both sides into one afro puff. Assigned 2026-12-05; the linking of one line into the next is not visible."
+    },
+    "Twin Bun Weave-Back.png": {
+      "style": "twin-bun-weave-back",
+      "match": "Front lines woven back, the back brushed up smooth, one afro bun: the method’s one-bun finish. Assigned 2026-12-05."
+    },
+    "Square Front Weave Afro.png": {
+      "style": "square-front-weave-afro",
+      "match": "Two front weaves falling at the sides of the face, the rear ones running into the afro. Assigned 2026-12-05; the cuffs on the weaves are not in the method."
+    },
+    "Rope Coiled High Bun.png": {
+      "style": null,
+      "match": "Held back: a sleek coiled high bun with no front lines. Closest is Twisted Front Roll Bun, which needs the four flat twists at the front; the owner decides."
     }
   }
 }
