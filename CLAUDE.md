@@ -442,21 +442,27 @@ picture; this file is the short version of what to keep in mind when editing.
   `membership` — and `/quiz?step=<id>` asks one question and returns
   to whichever screen opened it: the profile, a Hair Care trait card, a
   lesson, the recommendations list).
-- **Meet the Founder is one file, shown twice.** `src/content/founder.ts`
-  holds her name, title, biography and her social links — the
-  business accounts only (Founder & Business; the personal group was
-  removed on request, 2026-12-01); About draws it with
-  `FounderCard`, straight after "Who makes AfroCoils" (`?open=founder`,
-  and a chip under the page heading jumps to it), and the landing site
-  writes the same block into its About section at build time, in the
-  same place. Its head is espresso with cream type on purpose: the
-  owner asked for it to be easy to notice, and it is the one dark block
-  on the page. The biography is hers, as supplied —
-  never drafted for her — and until it is there neither surface draws
-  the section. Her links are also in the app footer (`AppFooter`), on
-  every screen and while locked, because About is members-only and the
-  links were otherwise out of sight for anyone not yet paying. A link is shown only when it is an `https` address on its
-  own platform; her photograph is `src/assets/images/founder.<ext>`.
+- **Meet the Founder is one file, shown twice, and it holds two sets
+  of accounts that are never mixed (decided 2026-12-03).**
+  `src/content/founder.ts` holds her name, title, biography and her
+  *personal* accounts (`FOUNDER.links`, under "Connect with Racheal");
+  About draws it with `FounderCard`, straight after "Who makes
+  AfroCoils" (`?open=founder`, and a chip under the page heading jumps
+  to it), and the landing site writes the same block into its About
+  section at build time, in the same place. Its head is espresso with
+  cream type on purpose: the owner asked for it to be easy to notice,
+  and it is the one dark block on the page. The biography is hers, as
+  supplied — never drafted for her — and until it is there neither
+  surface draws the section. The AfroCoils *business* accounts are
+  `FOLLOW` in the same file, with their own writeup ("Follow the
+  AfroCoils Journey", the owner's copy): `FollowAfroCoils` draws it on
+  Contact Us (`/legal/contact`, which a locked phone can open), the
+  site writes it as its own block under her card (`%follow.section%`),
+  and the app footer (`AppFooter`) carries the same accounts as icons
+  on every screen. Each button shows the handle read from its address
+  (`handleOf`), so the copy's "@AfroCoils" is not retyped. A link is
+  shown only when it is an `https` address on its own platform; her
+  photograph is `src/assets/images/founder.<ext>`.
   The Instagram, TikTok and YouTube marks are inline SVG in the palette's
   colour (`SocialIcon`), because the icon font has no brand glyphs and nothing loads
   from another origin. The introduction itself is `content/about.ts`,

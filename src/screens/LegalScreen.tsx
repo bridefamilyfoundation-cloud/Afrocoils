@@ -1,3 +1,4 @@
+import FollowAfroCoils from '../components/FollowAfroCoils'
 import { Link, useParams } from 'react-router-dom'
 import ScreenHeader from '../components/ScreenHeader'
 import Icon from '../components/Icon'
@@ -488,6 +489,10 @@ function Contact() {
           or a submission taken down) go to support@ too.
         </p>
       </Article>
+
+      {/* The business accounts and their own writeup. The founder's
+          personal accounts are with her story on About. */}
+      <FollowAfroCoils />
     </>
   )
 }
@@ -519,7 +524,7 @@ export default function LegalScreen() {
   if (slug === 'contact') {
     return (
       <>
-        <ScreenHeader title="Contact Us" subtitle="Two addresses, both read by a person." />
+        <ScreenHeader title="Contact Us" subtitle="Two addresses, both read by a person, and where to follow AfroCoils." />
         <Contact />
       </>
     )

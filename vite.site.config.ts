@@ -6,7 +6,16 @@ import autoprefixer from 'autoprefixer'
 import tailwindcss from 'tailwindcss'
 import { defineConfig, type Plugin } from 'vite'
 import { ABOUT_INTRO } from './src/content/about'
-import { FOUNDER, PLATFORM_LABEL, founderLinkGroups, founderReady, type SocialPlatform } from './src/content/founder'
+import {
+  FOLLOW,
+  FOUNDER,
+  PLATFORM_LABEL,
+  followLinks,
+  founderLinks,
+  founderReady,
+  handleOf,
+  type SocialPlatform,
+} from './src/content/founder'
 import { GUIDES } from './src/content/guides'
 import { HAIR_CHECK } from './src/content/hair-check'
 import { LOC_CARE } from './src/content/loc-care'
@@ -121,18 +130,11 @@ function founderSection(): string {
     .map((paragraph) => `<p class="font-body-lg text-body-lg text-on-surface-variant">${escapeHtml(paragraph)}</p>`)
     .join('')
 
-  const groups = founderLinkGroups()
+  // Her personal accounts. The AfroCoils accounts are followSection().
+  const links = founderLinks()
     .map(
-      (group) =>
-        `<div><h5 class="mb-sm font-label-md text-caption font-semibold uppercase tracking-[0.18em] text-on-surface">${escapeHtml(group.title)}</h5>` +
-        `<ul class="flex justify-center gap-sm md:justify-start">` +
-        group.links
-          .map(
-            (link) =>
-              `<li><a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(`${firstName} on ${PLATFORM_LABEL[link.platform]} (${group.title})`)}" class="grid h-12 w-12 place-items-center rounded-full bg-brand-espresso text-inverse-on-surface shadow-md transition-all hover:-translate-y-0.5 hover:bg-secondary hover:text-on-secondary active:scale-95">${SOCIAL_ICON[link.platform]}</a></li>`,
-          )
-          .join('') +
-        `</ul></div>`,
+      (link) =>
+        `<li><a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(`${firstName} on ${PLATFORM_LABEL[link.platform]}`)}" class="grid h-12 w-12 place-items-center rounded-full bg-brand-espresso text-inverse-on-surface shadow-md transition-all hover:-translate-y-0.5 hover:bg-secondary hover:text-on-secondary active:scale-95">${SOCIAL_ICON[link.platform]}</a></li>`,
     )
     .join('')
 
@@ -151,13 +153,42 @@ function founderSection(): string {
     `<p class="mt-xs font-body-md text-body-md text-inverse-on-surface/80">${escapeHtml(FOUNDER.aka)}</p>` +
     `</div></div>` +
     `<div class="mx-auto max-w-3xl space-y-md p-lg sm:p-xl">${bio}<p class="font-headline-lg text-[22px] font-semibold text-primary">${escapeHtml(FOUNDER.tagline)}</p></div>` +
-    (groups
+    (links
       ? `<div class="bg-surface-container p-lg text-center sm:p-xl md:text-left"><div class="mx-auto max-w-3xl">` +
         `<h4 class="mb-xs font-headline-lg text-[24px] font-semibold text-primary">${escapeHtml(FOUNDER.connect.heading)}</h4>` +
         `<p class="font-body-md text-body-md text-on-surface-variant">${escapeHtml(FOUNDER.connect.body)}</p>` +
-        `<div class="mt-lg grid gap-lg sm:grid-cols-2">${groups}</div></div></div>`
+        `<ul class="mt-lg flex justify-center gap-sm md:justify-start">${links}</ul></div></div>`
       : '') +
     `</article>`
+  )
+}
+
+/**
+ * Follow the AfroCoils Journey: the business accounts with their own
+ * writeup (`FOLLOW`), a block of its own under the founder's card. The
+ * app draws the same thing on Contact Us (components/FollowAfroCoils.tsx).
+ * Each button shows the handle read from its address.
+ */
+function followSection(): string {
+  const links = followLinks()
+  if (links.length === 0) return ''
+  const buttons = links
+    .map(
+      (link) =>
+        `<li><a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(`AfroCoils on ${PLATFORM_LABEL[link.platform]}, ${handleOf(link)}`)}" class="flex items-center gap-sm rounded-full bg-brand-espresso py-2.5 pl-md pr-lg text-left text-inverse-on-surface shadow-md transition-all hover:-translate-y-0.5 hover:bg-secondary hover:text-on-secondary active:scale-95">` +
+        SOCIAL_ICON[link.platform] +
+        `<span><span class="block font-label-md text-caption font-semibold uppercase tracking-[0.18em] opacity-80">${escapeHtml(PLATFORM_LABEL[link.platform])}</span>` +
+        `<span class="block font-label-md text-body-md font-semibold">${escapeHtml(handleOf(link))}</span></span></a></li>`,
+    )
+    .join('')
+  return (
+    `<div id="follow" data-reveal class="mx-auto mt-lg max-w-5xl scroll-mt-24 rounded-[32px] bg-surface-container p-lg text-center sm:p-xl">` +
+    `<h3 class="font-headline-lg text-[28px] font-semibold leading-tight tracking-tight text-primary sm:text-[34px]">${escapeHtml(FOLLOW.heading)}</h3>` +
+    `<p class="mx-auto mt-sm max-w-2xl font-body-lg text-body-lg text-on-surface-variant">${escapeHtml(FOLLOW.body)}</p>` +
+    `<p class="mt-md font-body-md text-body-lg font-semibold text-on-surface">${escapeHtml(FOLLOW.invite)}</p>` +
+    `<ul class="mt-lg flex flex-wrap justify-center gap-sm">${buttons}</ul>` +
+    `<p class="mt-lg font-headline-lg text-[20px] font-semibold text-primary">${escapeHtml(FOLLOW.tagline)}</p>` +
+    `</div>`
   )
 }
 
@@ -440,7 +471,8 @@ function founder(): Plugin {
     name: 'afrocoils:founder',
     transformIndexHtml: {
       order: 'pre',
-      handler: (html) => html.replace('%founder.section%', founderSection()),
+      handler: (html) =>
+        html.replace('%founder.section%', founderSection()).replace('%follow.section%', followSection()),
     },
   }
 }

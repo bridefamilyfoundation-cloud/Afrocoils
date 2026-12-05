@@ -4,8 +4,8 @@ import type { SocialPlatform } from '../content/founder'
  * The Instagram, TikTok and YouTube marks, as inline SVG: the icon font
  * carries no brand glyphs, and the app loads nothing from another
  * origin. They take the palette's colour (`currentColor`) rather than
- * each network's own. Used by the founder's card on About and the
- * footer's row of her links.
+ * each network's own. Used by the founder's card on About, Contact Us and the
+ * footer's row of the AfroCoils accounts.
  */
 export default function SocialIcon({ platform, className = '' }: { platform: SocialPlatform; className?: string }) {
   if (platform === 'instagram') {

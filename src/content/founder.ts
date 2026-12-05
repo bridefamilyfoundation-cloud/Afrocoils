@@ -19,17 +19,20 @@
  * touching, the slot finds the file. Until then the app draws its usual
  * placeholder and the site her initials.
  *
- * **Every link goes to the business page (2026-12-01, on request):**
- * the AfroCoils accounts (`afrocoilsapp`, supplied by the owner that
- * day), and nothing else. They replaced the Crown Space Limited
- * accounts, and the founder's personal accounts (the "Personal &
- * Lifestyle" group) were taken out, in the app, the footer and the site
- * in one go, because all three read `groups` below. Don't add another
- * account back without being asked.
+ * **Two sets of accounts, each with its own writeup (2026-12-03, on
+ * request).** Her story sits on About with her *personal* accounts
+ * (`heart_racheal`), under "Connect with Racheal". The AfroCoils
+ * business accounts (`afrocoilsapp`) are `FOLLOW` below — "Follow the
+ * AfroCoils Journey", the owner's copy as supplied that day — and are
+ * drawn on Contact Us, in the app footer and as their own block on the
+ * landing site, never inside her card. This reverses 2026-12-01, when
+ * every link was pointed at the business page. Don't mix the two again:
+ * a personal account does not go in `FOLLOW`, nor a business one in
+ * `FOUNDER.links`.
  *
  * The section is drawn only while `bio` has a paragraph
  * (`founderReady`). A link whose address is empty or not on its own
- * platform is not shown, and a group with no links is left out.
+ * platform is not shown, and a block with no links is left out.
  */
 
 export type SocialPlatform = 'instagram' | 'tiktok' | 'youtube'
@@ -38,12 +41,6 @@ export interface FounderLink {
   platform: SocialPlatform
   /** The account's full address. Empty: not supplied yet, so not shown. */
   url: string
-}
-
-export interface FounderLinkGroup {
-  id: 'business' | 'personal'
-  title: string
-  links: FounderLink[]
 }
 
 export const PLATFORM_LABEL: Record<SocialPlatform, string> = {
@@ -76,21 +73,35 @@ export const FOUNDER = {
   ] as string[],
   /** The line the biography closes on: the brand's tagline, as the footer has it. */
   tagline: 'AfroCoils — Celebrating Every Coil.',
-  /** The invitation above the links. */
+  /** The invitation above her own links. */
   connect: {
     heading: 'Connect with Racheal',
     body: 'Want to connect with the founder beyond AfroCoils? Follow Racheal’s creative journey, business ventures, personal lifestyle and natural hair experiences across her social platforms.',
   },
-  groups: [
-    {
-      id: 'business',
-      title: 'Founder & Business',
-      links: [
-        { platform: 'tiktok', url: 'https://www.tiktok.com/@afrocoilsapp' },
-        { platform: 'instagram', url: 'https://www.instagram.com/afrocoilsapp' },
-      ],
-    },
-  ] as FounderLinkGroup[],
+  /** Her personal accounts. The AfroCoils accounts are `FOLLOW.links`. */
+  links: [
+    { platform: 'tiktok', url: 'https://www.tiktok.com/@heart_racheal' },
+    { platform: 'instagram', url: 'https://www.instagram.com/heart_racheal' },
+    { platform: 'youtube', url: 'https://youtube.com/@heartracheal' },
+  ] as FounderLink[],
+}
+
+/**
+ * Follow the AfroCoils Journey: the business accounts and their own
+ * writeup, the owner's copy word for word. The copy's "@AfroCoils" line
+ * is not carried as text: the accounts are `@afrocoilsapp`, and each
+ * link is drawn with the handle read from its own address
+ * (`handleOf`), so what is shown is what opens.
+ */
+export const FOLLOW = {
+  heading: 'Follow the AfroCoils Journey',
+  body: 'Stay connected and follow along as we continue to celebrate every coil, share natural hair tips, explore hairstyles and bring you exciting updates from AfroCoils.',
+  invite: 'Follow us on TikTok & Instagram and be part of the journey!',
+  tagline: 'AfroCoils — Celebrating Every Coil.',
+  links: [
+    { platform: 'tiktok', url: 'https://www.tiktok.com/@afrocoilsapp' },
+    { platform: 'instagram', url: 'https://www.instagram.com/afrocoilsapp' },
+  ] as FounderLink[],
 }
 
 /** Whether there is a section to draw yet: the biography has been supplied. */
@@ -114,9 +125,18 @@ export function validFounderLink(link: FounderLink): boolean {
   }
 }
 
-/** The groups that have at least one link to show, each with only those links. */
-export function founderLinkGroups(): FounderLinkGroup[] {
-  return FOUNDER.groups
-    .map((group) => ({ ...group, links: group.links.filter(validFounderLink) }))
-    .filter((group) => group.links.length > 0)
+/** Her personal accounts that have an address to open. */
+export function founderLinks(): FounderLink[] {
+  return FOUNDER.links.filter(validFounderLink)
+}
+
+/** The AfroCoils accounts that have an address to open. */
+export function followLinks(): FounderLink[] {
+  return FOLLOW.links.filter(validFounderLink)
+}
+
+/** The account's handle as its address gives it: `@afrocoilsapp`. */
+export function handleOf(link: FounderLink): string {
+  const name = new URL(link.url).pathname.split('/').filter(Boolean)[0] ?? ''
+  return name.startsWith('@') ? name : `@${name}`
 }
