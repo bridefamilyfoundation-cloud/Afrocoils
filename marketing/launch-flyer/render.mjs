@@ -1,4 +1,4 @@
-// Renders flyer.html with headless Edge (or Chrome) to ./out/afrocoils-launch-flyer.png (1080x1350).
+// Renders flyer.html with headless Edge (or Chrome) to ./out/afrocoils-launch-flyer.png (1080x1920).
 // Usage: node marketing/launch-flyer/render.mjs
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
@@ -24,7 +24,7 @@ const profile = mkdtempSync(join(tmpdir(), 'afro-flyer-'))
 execFileSync(browser, [
   `--user-data-dir=${profile}`,
   '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
-  '--force-device-scale-factor=1', '--window-size=1080,1350', '--virtual-time-budget=4000',
+  '--force-device-scale-factor=1', '--window-size=1080,1920', '--virtual-time-budget=4000',
   `--screenshot=${file}`, pathToFileURL(join(here, 'flyer.html')).href,
 ], { stdio: 'inherit' })
 rmSync(profile, { recursive: true, force: true })
