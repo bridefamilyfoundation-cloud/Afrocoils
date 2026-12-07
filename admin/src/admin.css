@@ -38,6 +38,11 @@
     outline: none;
   }
 
+  /* `list-none` hides the marker everywhere but Safari. */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
   input,
   textarea {
     caret-color: theme('colors.secondary');

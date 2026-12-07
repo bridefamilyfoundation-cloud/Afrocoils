@@ -87,6 +87,13 @@ const ICONS = {
       <path d="m10 16-4-4 4-4M6 12h9" />
     </>
   ),
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  reuse: (
+    <>
+      <path d="M20 11.5A8 8 0 1 1 17.7 6" />
+      <path d="M20 4v5h-5" />
+    </>
+  ),
 } as const
 export type IconName = keyof typeof ICONS
 
@@ -153,6 +160,95 @@ export function SectionTitle({ children, note }: { children: ReactNode; note?: R
     <div className="mb-sm mt-2xl max-w-2xl">
       <h2 className="text-lg font-bold text-primary">{children}</h2>
       {note && <p className="mt-xs text-sm text-on-surface-variant [text-wrap:pretty]">{note}</p>}
+    </div>
+  )
+}
+
+/** One figure with its name, for the row of numbers at the top of a page. */
+export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
+  return (
+    <div className="min-w-0 rounded-2xl bg-surface-container-lowest px-lg py-md shadow-card">
+      <p className="text-xs font-semibold text-on-surface-variant">{label}</p>
+      <p className="mt-xs truncate text-xl font-bold text-primary sm:text-2xl">{value}</p>
+      {hint && (
+        <p className="mt-0.5 truncate text-xs text-on-surface-variant" title={typeof hint === 'string' ? hint : undefined}>
+          {hint}
+        </p>
+      )}
+    </div>
+  )
+}
+
+/**
+ * The parts of one page that are different jobs (write, choose people,
+ * look back). Unlike `Segmented`, which filters one list, a tab swaps
+ * what the page is for. Panels stay mounted, so a half-written draft
+ * survives a look at another tab.
+ */
+export function Tabs<T extends string>({
+  label,
+  tabs,
+  value,
+  onChange,
+}: {
+  label: string
+  tabs: readonly { value: T; label: string; count?: number }[]
+  value: T
+  onChange: (value: T) => void
+}) {
+  const move = (step: number) => {
+    const at = tabs.findIndex((t) => t.value === value)
+    const next = tabs[(at + step + tabs.length) % tabs.length].value
+    onChange(next)
+    document.getElementById(`tab-${next}`)?.focus()
+  }
+  return (
+    <div
+      role="tablist"
+      aria-label={label}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') (e.preventDefault(), move(1))
+        if (e.key === 'ArrowLeft') (e.preventDefault(), move(-1))
+      }}
+      className="relative mb-lg flex gap-lg overflow-x-auto border-b border-outline-variant/60"
+    >
+      {tabs.map((tab) => {
+        const on = tab.value === value
+        return (
+          <button
+            key={tab.value}
+            type="button"
+            role="tab"
+            id={`tab-${tab.value}`}
+            aria-selected={on}
+            aria-controls={`panel-${tab.value}`}
+            tabIndex={on ? 0 : -1}
+            onClick={() => onChange(tab.value)}
+            className={`-mb-px flex items-center gap-xs whitespace-nowrap border-b-2 px-1 pb-sm pt-xs text-sm font-bold transition-colors ${
+              on ? 'border-inverse-surface text-primary' : 'border-transparent text-on-surface-variant hover:text-on-surface'
+            }`}
+          >
+            {tab.label}
+            {tab.count !== undefined && (
+              <span
+                className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                  on ? 'bg-inverse-surface text-inverse-on-surface' : 'bg-surface-container-high text-on-surface'
+                }`}
+              >
+                {tab.count}
+              </span>
+            )}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+export function TabPanel({ id, current, children }: { id: string; current: string; children: ReactNode }) {
+  return (
+    <div role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`} hidden={id !== current}>
+      {children}
     </div>
   )
 }
